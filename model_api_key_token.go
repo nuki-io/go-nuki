@@ -3,7 +3,7 @@ Nuki API
 
 The Nuki Web Api
 
-API version: 4.27.0
+API version: 4.28.0
 Contact: contact@nuki.io
 */
 
@@ -33,6 +33,8 @@ type ApiKeyToken struct {
 	AccessToken *string `json:"accessToken,omitempty"`
 	// The list of scopes
 	Scopes []string `json:"scopes"`
+	// The purpose of the token
+	Purpose *string `json:"purpose,omitempty"`
 	// The creation date
 	CreationDate time.Time `json:"creationDate"`
 }
@@ -196,6 +198,38 @@ func (o *ApiKeyToken) SetScopes(v []string) {
 	o.Scopes = v
 }
 
+// GetPurpose returns the Purpose field value if set, zero value otherwise.
+func (o *ApiKeyToken) GetPurpose() string {
+	if o == nil || IsNil(o.Purpose) {
+		var ret string
+		return ret
+	}
+	return *o.Purpose
+}
+
+// GetPurposeOk returns a tuple with the Purpose field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApiKeyToken) GetPurposeOk() (*string, bool) {
+	if o == nil || IsNil(o.Purpose) {
+		return nil, false
+	}
+	return o.Purpose, true
+}
+
+// HasPurpose returns a boolean if a field has been set.
+func (o *ApiKeyToken) HasPurpose() bool {
+	if o != nil && !IsNil(o.Purpose) {
+		return true
+	}
+
+	return false
+}
+
+// SetPurpose gets a reference to the given string and assigns it to the Purpose field.
+func (o *ApiKeyToken) SetPurpose(v string) {
+	o.Purpose = &v
+}
+
 // GetCreationDate returns the CreationDate field value
 func (o *ApiKeyToken) GetCreationDate() time.Time {
 	if o == nil {
@@ -239,6 +273,9 @@ func (o ApiKeyToken) ToMap() (map[string]interface{}, error) {
 		toSerialize["accessToken"] = o.AccessToken
 	}
 	toSerialize["scopes"] = o.Scopes
+	if !IsNil(o.Purpose) {
+		toSerialize["purpose"] = o.Purpose
+	}
 	toSerialize["creationDate"] = o.CreationDate
 	return toSerialize, nil
 }

@@ -3,7 +3,7 @@ Nuki API
 
 The Nuki Web Api
 
-API version: 4.27.0
+API version: 4.28.0
 Contact: contact@nuki.io
 */
 
@@ -47,6 +47,8 @@ type AccountIntegration struct {
 	Warning *bool `json:"warning,omitempty"`
 	// The tokenId if this a manual generated api token
 	TokenId *string `json:"tokenId,omitempty"`
+	// The purpose of a manual api token, or null
+	Purpose *string `json:"purpose,omitempty"`
 	// The enum advanced type (HEALTHCARE e.g.) if this integration is a advanced one
 	AdvancedType *string `json:"advancedType,omitempty"`
 	// The enum advanced state (TESTING e.g.) if this integration is a advanced one
@@ -442,6 +444,38 @@ func (o *AccountIntegration) SetTokenId(v string) {
 	o.TokenId = &v
 }
 
+// GetPurpose returns the Purpose field value if set, zero value otherwise.
+func (o *AccountIntegration) GetPurpose() string {
+	if o == nil || IsNil(o.Purpose) {
+		var ret string
+		return ret
+	}
+	return *o.Purpose
+}
+
+// GetPurposeOk returns a tuple with the Purpose field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AccountIntegration) GetPurposeOk() (*string, bool) {
+	if o == nil || IsNil(o.Purpose) {
+		return nil, false
+	}
+	return o.Purpose, true
+}
+
+// HasPurpose returns a boolean if a field has been set.
+func (o *AccountIntegration) HasPurpose() bool {
+	if o != nil && !IsNil(o.Purpose) {
+		return true
+	}
+
+	return false
+}
+
+// SetPurpose gets a reference to the given string and assigns it to the Purpose field.
+func (o *AccountIntegration) SetPurpose(v string) {
+	o.Purpose = &v
+}
+
 // GetAdvancedType returns the AdvancedType field value if set, zero value otherwise.
 func (o *AccountIntegration) GetAdvancedType() string {
 	if o == nil || IsNil(o.AdvancedType) {
@@ -633,6 +667,9 @@ func (o AccountIntegration) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.TokenId) {
 		toSerialize["tokenId"] = o.TokenId
+	}
+	if !IsNil(o.Purpose) {
+		toSerialize["purpose"] = o.Purpose
 	}
 	if !IsNil(o.AdvancedType) {
 		toSerialize["advancedType"] = o.AdvancedType

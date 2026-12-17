@@ -3,7 +3,7 @@ Nuki API
 
 The Nuki Web Api
 
-API version: 4.27.0
+API version: 4.28.0
 Contact: contact@nuki.io
 */
 

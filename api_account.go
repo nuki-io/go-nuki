@@ -3,7 +3,7 @@ Nuki API
 
 The Nuki Web Api
 
-API version: 4.27.0
+API version: 4.28.0
 Contact: contact@nuki.io
 */
 
@@ -1484,6 +1484,8 @@ func (r ApiPostAccountsRequest) Execute() (*http.Response, error) {
 
 /*
 PostAccounts Update an account
+
+The email address cannot be changed with this endpoint. An email address that is different from the current one gives 400. Use POST /account/email/change to change the email address.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiPostAccountsRequest

@@ -10,7 +10,7 @@ info:
     url: https://www.apache.org/licenses/LICENSE-2.0.html
   termsOfService: https://nuki.io/en/service/nukis-terms-of-use-apis/
   title: Nuki API
-  version: 4.27.0
+  version: 4.28.0
 servers:
 - url: /
 tags:
@@ -64,6 +64,9 @@ paths:
       tags:
       - Account
     post:
+      description: The email address cannot be changed with this endpoint. An email
+        address that is different from the current one gives 400. Use POST /account/email/change
+        to change the email address.
       operationId: PostAccounts
       parameters:
       - description: If false existing API tokens are not deleted if the password
@@ -86,13 +89,11 @@ paths:
           description: Ok
         "400":
           content: {}
-          description: Invalid email address or name supplied
+          description: "Invalid email address, name or password supplied, or the email\
+            \ address is changed"
         "401":
           content: {}
           description: Not authorized
-        "409":
-          content: {}
-          description: Email address already exists
       security:
       - oauth:
         - account
@@ -3422,6 +3423,7 @@ components:
       example:
         clientId: clientId
         tokenId: tokenId
+        purpose: PERSONAL
         advancedType: advancedType
         description: description
         advancedState: advancedState
@@ -3487,6 +3489,12 @@ components:
           type: boolean
         tokenId:
           description: The tokenId if this a manual generated api token
+          type: string
+        purpose:
+          description: "The purpose of a manual api token, or null"
+          enum:
+          - PERSONAL
+          - THIRD_PARTY
           type: string
         advancedType:
           description: The enum advanced type (HEALTHCARE e.g.) if this integration
@@ -4058,9 +4066,9 @@ components:
           type: boolean
         hasCustomAccessTimes:
           type: boolean
-        currentlyRevokingAuth:
-          type: boolean
         currentlyIssuingAuth:
+          type: boolean
+        currentlyRevokingAuth:
           type: boolean
       required:
       - accountId
@@ -4625,6 +4633,7 @@ components:
     ApiKeyToken:
       example:
         accountId: 0
+        purpose: PERSONAL
         description: description
         id: id
         scopes:
@@ -4651,6 +4660,12 @@ components:
           items:
             type: string
           type: array
+        purpose:
+          description: The purpose of the token
+          enum:
+          - PERSONAL
+          - THIRD_PARTY
+          type: string
         creationDate:
           description: The creation date
           format: date-time
@@ -4663,6 +4678,7 @@ components:
       type: object
     ApiKeyTokenCreate:
       example:
+        purpose: PERSONAL
         description: description
         scopes:
         - scopes
@@ -4676,6 +4692,12 @@ components:
           items:
             type: string
           type: array
+        purpose:
+          description: The purpose
+          enum:
+          - PERSONAL
+          - THIRD_PARTY
+          type: string
       type: object
     ApiKeyTokenUpdate:
       example:
@@ -5035,12 +5057,12 @@ components:
               value: value
             - name: name
               value: value
-            hostIdentifier: hostIdentifier
             matrixAsForm:
             - name: name
               value: value
             - name: name
               value: value
+            hostIdentifier: hostIdentifier
             scheme: scheme
             extensionsAsArray:
             - extensionsAsArray
@@ -5056,8 +5078,8 @@ components:
             hostDomain: hostDomain
             relativePart: relativePart
             hostPort: 0
-            identifier: identifier
             targetRef: null
+            identifier: identifier
             opaque: true
             remainingPart: remainingPart
             query: query
@@ -5127,16 +5149,16 @@ components:
           items:
             $ref: '#/components/schemas/Service'
           type: array
-        connegService:
-          $ref: '#/components/schemas/ConnegService'
-        converterService:
-          $ref: '#/components/schemas/ConverterService'
-        metadataService:
-          $ref: '#/components/schemas/MetadataService'
-        rangeService:
-          $ref: '#/components/schemas/RangeService'
         statusService:
           $ref: '#/components/schemas/StatusService'
+        connegService:
+          $ref: '#/components/schemas/ConnegService'
+        metadataService:
+          $ref: '#/components/schemas/MetadataService'
+        converterService:
+          $ref: '#/components/schemas/ConverterService'
+        rangeService:
+          $ref: '#/components/schemas/RangeService'
         taskService:
           $ref: '#/components/schemas/TaskService'
         tunnelService:
@@ -5149,10 +5171,10 @@ components:
           $ref: '#/components/schemas/EncoderService'
         logger:
           $ref: '#/components/schemas/Logger'
-        stopped:
-          type: boolean
         application:
           $ref: '#/components/schemas/Application'
+        stopped:
+          type: boolean
       type: object
     AuthenticationInfo:
       properties:
@@ -5373,14 +5395,14 @@ components:
           type: array
         user:
           $ref: '#/components/schemas/User'
+        upstreamAddress:
+          type: string
         agentName:
           type: string
         agentVersion:
           type: string
         mainAgentProduct:
           $ref: '#/components/schemas/Product'
-        upstreamAddress:
-          type: string
       type: object
     Company:
       example:
@@ -5841,12 +5863,12 @@ components:
                   value: value
                 - name: name
                   value: value
-                hostIdentifier: hostIdentifier
                 matrixAsForm:
                 - name: name
                   value: value
                 - name: name
                   value: value
+                hostIdentifier: hostIdentifier
                 scheme: scheme
                 extensionsAsArray:
                 - extensionsAsArray
@@ -5862,8 +5884,8 @@ components:
                 hostDomain: hostDomain
                 relativePart: relativePart
                 hostPort: 0
-                identifier: identifier
                 targetRef: null
+                identifier: identifier
                 opaque: true
                 remainingPart: remainingPart
                 query: query
@@ -6293,12 +6315,12 @@ components:
                   value: value
                 - name: name
                   value: value
-                hostIdentifier: hostIdentifier
                 matrixAsForm:
                 - name: name
                   value: value
                 - name: name
                   value: value
+                hostIdentifier: hostIdentifier
                 scheme: scheme
                 extensionsAsArray:
                 - extensionsAsArray
@@ -6314,8 +6336,8 @@ components:
                 hostDomain: hostDomain
                 relativePart: relativePart
                 hostPort: 0
-                identifier: identifier
                 targetRef: null
+                identifier: identifier
                 opaque: true
                 remainingPart: remainingPart
                 query: query
@@ -7694,12 +7716,12 @@ components:
           value: value
         - name: name
           value: value
-        hostIdentifier: hostIdentifier
         matrixAsForm:
         - name: name
           value: value
         - name: name
           value: value
+        hostIdentifier: hostIdentifier
         scheme: scheme
         extensionsAsArray:
         - extensionsAsArray
@@ -7715,8 +7737,8 @@ components:
         hostDomain: hostDomain
         relativePart: relativePart
         hostPort: 0
-        identifier: identifier
         targetRef: null
+        identifier: identifier
         opaque: true
         remainingPart: remainingPart
         query: query
@@ -7754,8 +7776,16 @@ components:
           type: string
         extensions:
           type: string
-        identifier:
+        matrix:
           type: string
+        matrixAsForm:
+          items:
+            $ref: '#/components/schemas/Parameter'
+          type: array
+        queryAsForm:
+          items:
+            $ref: '#/components/schemas/Parameter'
+          type: array
         extensionsAsArray:
           items:
             type: string
@@ -7789,16 +7819,8 @@ components:
           $ref: '#/components/schemas/Reference'
         hierarchical:
           type: boolean
-        matrix:
+        identifier:
           type: string
-        matrixAsForm:
-          items:
-            $ref: '#/components/schemas/Parameter'
-          type: array
-        queryAsForm:
-          items:
-            $ref: '#/components/schemas/Parameter'
-          type: array
       type: object
     Representation:
       properties:
@@ -7927,6 +7949,8 @@ components:
           $ref: '#/components/schemas/Reference'
         rootRef:
           $ref: '#/components/schemas/Reference'
+        confidential:
+          type: boolean
         asynchronous:
           type: boolean
         entityAvailable:
@@ -7935,14 +7959,12 @@ components:
           type: boolean
         synchronous:
           type: boolean
-        confidential:
-          type: boolean
+        entityAsText:
+          type: string
         headers:
           items:
             $ref: '#/components/schemas/Header'
           type: array
-        entityAsText:
-          type: string
       type: object
     ReservationAccessTimesUpdate:
       example:
@@ -8096,18 +8118,18 @@ components:
           $ref: '#/components/schemas/Status'
         final:
           type: boolean
-        provisional:
-          type: boolean
         confidential:
           type: boolean
-        headers:
-          items:
-            $ref: '#/components/schemas/Header'
-          type: array
+        provisional:
+          type: boolean
         entityAvailable:
           type: boolean
         entityAsText:
           type: string
+        headers:
+          items:
+            $ref: '#/components/schemas/Header'
+          type: array
       type: object
     Restlet:
       example:
@@ -8438,12 +8460,12 @@ components:
                 value: value
               - name: name
                 value: value
-              hostIdentifier: hostIdentifier
               matrixAsForm:
               - name: name
                 value: value
               - name: name
                 value: value
+              hostIdentifier: hostIdentifier
               scheme: scheme
               extensionsAsArray:
               - extensionsAsArray
@@ -8459,8 +8481,8 @@ components:
               hostDomain: hostDomain
               relativePart: relativePart
               hostPort: 0
-              identifier: identifier
               targetRef: null
+              identifier: identifier
               opaque: true
               remainingPart: remainingPart
               query: query
@@ -8574,10 +8596,10 @@ components:
           type: boolean
         logger:
           $ref: '#/components/schemas/Logger'
-        stopped:
-          type: boolean
         application:
           $ref: '#/components/schemas/Application'
+        stopped:
+          type: boolean
       type: object
     Role:
       example:
@@ -8989,12 +9011,12 @@ components:
                     value: value
                   - name: name
                     value: value
-                  hostIdentifier: hostIdentifier
                   matrixAsForm:
                   - name: name
                     value: value
                   - name: name
                     value: value
+                  hostIdentifier: hostIdentifier
                   scheme: scheme
                   extensionsAsArray:
                   - extensionsAsArray
@@ -9010,8 +9032,8 @@ components:
                   hostDomain: hostDomain
                   relativePart: relativePart
                   hostPort: 0
-                  identifier: identifier
                   targetRef: null
+                  identifier: identifier
                   opaque: true
                   remainingPart: remainingPart
                   query: query
@@ -9441,12 +9463,12 @@ components:
                     value: value
                   - name: name
                     value: value
-                  hostIdentifier: hostIdentifier
                   matrixAsForm:
                   - name: name
                     value: value
                   - name: name
                     value: value
+                  hostIdentifier: hostIdentifier
                   scheme: scheme
                   extensionsAsArray:
                   - extensionsAsArray
@@ -9462,8 +9484,8 @@ components:
                   hostDomain: hostDomain
                   relativePart: relativePart
                   hostPort: 0
-                  identifier: identifier
                   targetRef: null
+                  identifier: identifier
                   opaque: true
                   remainingPart: remainingPart
                   query: query
@@ -11461,6 +11483,12 @@ components:
           type: boolean
         success:
           type: boolean
+        serverError:
+          type: boolean
+        connectorError:
+          type: boolean
+        clientError:
+          type: boolean
         globalError:
           type: boolean
         informational:
@@ -11468,12 +11496,6 @@ components:
         redirection:
           type: boolean
         recoverableError:
-          type: boolean
-        serverError:
-          type: boolean
-        connectorError:
-          type: boolean
-        clientError:
           type: boolean
       type: object
     StatusService:
@@ -11554,12 +11576,12 @@ components:
             value: value
           - name: name
             value: value
-          hostIdentifier: hostIdentifier
           matrixAsForm:
           - name: name
             value: value
           - name: name
             value: value
+          hostIdentifier: hostIdentifier
           scheme: scheme
           extensionsAsArray:
           - extensionsAsArray
@@ -11575,8 +11597,8 @@ components:
           hostDomain: hostDomain
           relativePart: relativePart
           hostPort: 0
-          identifier: identifier
           targetRef: null
+          identifier: identifier
           opaque: true
           remainingPart: remainingPart
           query: query

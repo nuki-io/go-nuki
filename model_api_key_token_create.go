@@ -3,7 +3,7 @@ Nuki API
 
 The Nuki Web Api
 
-API version: 4.27.0
+API version: 4.28.0
 Contact: contact@nuki.io
 */
 
@@ -24,6 +24,8 @@ type ApiKeyTokenCreate struct {
 	Description *string `json:"description,omitempty"`
 	// The list of scopes
 	Scopes []string `json:"scopes,omitempty"`
+	// The purpose
+	Purpose *string `json:"purpose,omitempty"`
 }
 
 // NewApiKeyTokenCreate instantiates a new ApiKeyTokenCreate object
@@ -107,6 +109,38 @@ func (o *ApiKeyTokenCreate) SetScopes(v []string) {
 	o.Scopes = v
 }
 
+// GetPurpose returns the Purpose field value if set, zero value otherwise.
+func (o *ApiKeyTokenCreate) GetPurpose() string {
+	if o == nil || IsNil(o.Purpose) {
+		var ret string
+		return ret
+	}
+	return *o.Purpose
+}
+
+// GetPurposeOk returns a tuple with the Purpose field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApiKeyTokenCreate) GetPurposeOk() (*string, bool) {
+	if o == nil || IsNil(o.Purpose) {
+		return nil, false
+	}
+	return o.Purpose, true
+}
+
+// HasPurpose returns a boolean if a field has been set.
+func (o *ApiKeyTokenCreate) HasPurpose() bool {
+	if o != nil && !IsNil(o.Purpose) {
+		return true
+	}
+
+	return false
+}
+
+// SetPurpose gets a reference to the given string and assigns it to the Purpose field.
+func (o *ApiKeyTokenCreate) SetPurpose(v string) {
+	o.Purpose = &v
+}
+
 func (o ApiKeyTokenCreate) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -122,6 +156,9 @@ func (o ApiKeyTokenCreate) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Scopes) {
 		toSerialize["scopes"] = o.Scopes
+	}
+	if !IsNil(o.Purpose) {
+		toSerialize["purpose"] = o.Purpose
 	}
 	return toSerialize, nil
 }
